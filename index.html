@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Les Heures Solubles — Marguerite Vaillant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4efe6;
+    --paper-2: #ebe4d6;
+    --ink: #1a1815;
+    --ink-2: #3a362f;
+    --ink-muted: #6b6558;
+    --rule: #c9c0ae;
+    --accent: #7a1a1f;
+    --accent-ink: #f4efe6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Instrument Sans', -apple-system, system-ui, sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.25;
+    mix-blend-mode: multiply;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,0,0,0.015) 1px, transparent 1px),
+      radial-gradient(circle at 70% 60%, rgba(0,0,0,0.015) 1px, transparent 1px);
+    background-size: 3px 3px, 5px 5px;
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 48px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    padding: 32px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .brand {
+    font-family: 'Spectral', serif;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: 0.02em;
+  }
+  .brand span {
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .nav-links a {
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ===== HERO ===== */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 96px 0 120px;
+    position: relative;
+  }
+
+  .hero-text {
+    position: relative;
+  }
+
+  .prix-bandeau {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 40px;
+  }
+  .prix-bandeau::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .prix-bandeau .year {
+    font-family: 'Spectral', serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-transform: none;
+  }
+
+  h1.title {
+    font-family: 'Spectral', serif;
+    font-weight: 400;
+    font-size: clamp(56px, 7vw, 104px);
+    line-height: 0.96;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  h1.title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+
+  .author {
+    font-family: 'Spectral', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-2);
+    margin-bottom: 40px;
+    letter-spacing: 0.01em;
+  }
+  .author::before {
+    content: 'par ';
+    color: var(--ink-muted);
+    font-style: normal;
+  }
+
+  .tagline {
+    font-family: 'Spectral', serif;
+    font-size: 26px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--ink-2);
+    margin-bottom: 48px;
+    max-width: 520px;
+    text-wrap: pretty;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+
+  .btn {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 18px 32px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .btn-primary .arrow {
+    transition: transform 0.3s;
+  }
+  .btn-primary:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink-2);
+  }
+  .btn-secondary:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Metadata */
+  .meta-row {
+    display: flex;
+    gap: 36px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .meta-item.editor {
+    flex: 1 1 auto;
+    min-width: 140px;
+  }
+  .meta-item.pages,
+  .meta-item.isbn,
+  .meta-item.price {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .meta-value {
+    font-family: 'Spectral', serif;
+    font-size: 17px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .meta-item.editor .meta-value {
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .meta-value.mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* ===== Hero Côté Livre ===== */
+  .hero-book {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 640px;
+  }
+
+  .book-cover {
+    position: relative;
+    width: 380px;
+    height: 560px;
+    background: var(--paper-2);
+    box-shadow:
+      0 2px 0 rgba(0,0,0,0.04),
+      -24px 40px 80px rgba(26, 24, 21, 0.18),
+      -8px 16px 32px rgba(26, 24, 21, 0.08);
+    transform: rotate(-2deg);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+  .book-cover:hover {
+    transform: rotate(-1deg) translateY(-4px);
+  }
+
+  .book-cover::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: linear-gradient(90deg,
+      rgba(0,0,0,0.18) 0%,
+      rgba(0,0,0,0.06) 40%,
+      transparent 100%);
+    z-index: 3;
+  }
+
+  .book-bandeau {
+    position: absolute;
+    top: 78%;
+    left: -12px;
+    right: -12px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 14px 20px;
+    z-index: 4;
+    box-shadow: 0 4px 12px rgba(122, 26, 31, 0.3);
+    transform: rotate(-0.5deg);
+  }
+  .book-bandeau-title {
+    font-family: 'Spectral', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 18px;
+    letter-spacing: 0.03em;
+  }
+  .book-bandeau-sub {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+
+  .book-inner {
+    position: absolute;
+    inset: 0;
+    padding: 48px 36px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      repeating-linear-gradient(0deg,
+        transparent 0px,
+        transparent 3px,
+        rgba(26,24,21,0.015) 3px,
+        rgba(26,24,21,0.015) 4px),
+      linear-gradient(165deg, #f7f1e4 0%, #ece4d1 100%);
+  }
+
+  .book-pub {
+    font-family: 'Spectral', serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .book-pub-sub {
+    font-family: 'Spectral', serif;
+    font-size: 10px;
+    font-style: italic;
+    color: var(--ink-muted);
+    text-align: center;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  .book-title-group {
+    text-align: center;
+  }
+  .book-title {
+    font-family: 'Spectral', serif;
+    font-size: 46px;
+    line-height: 0.95;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .book-title em { font-style: italic; font-weight: 300; }
+
+  .book-ornament {
+    width: 56px;
+    height: 1px;
+    background: var(--ink-2);
+    margin: 24px auto;
+    position: relative;
+  }
+  .book-ornament::before,
+  .book-ornament::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    width: 5px;
+    height: 5px;
+    background: var(--ink-2);
+    border-radius: 50%;
+  }
+  .book-ornament::before { left: -10px; }
+  .book-ornament::after { right: -10px; }
+
+  .book-author {
+    font-family: 'Spectral', serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-2);
+  }
+
+  .book-footer {
+    font-family: 'Spectral', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--ink-muted);
+    font-weight: 500;
+    margin-top: 56px;
+  }
+
+  .edition-badge {
+    position: absolute;
+    right: -80px;
+    top: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--ink-muted);
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+  }
+
+  /* ===== QUOTES / PRESSE ===== */
+  .press {
+    padding: 100px 0 120px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .press-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 56px;
+  }
+
+  .quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 64px;
+  }
+
+  .quote {
+    position: relative;
+  }
+  .quote-mark {
+    font-family: 'Spectral', serif;
+    font-size: 80px;
+    line-height: 0.6;
+    color: var(--accent);
+    font-style: italic;
+    margin-bottom: 8px;
+    opacity: 0.5;
+  }
+  .quote-text {
+    font-family: 'Spectral', serif;
+    font-size: 22px;
+    line-height: 1.4;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 20px;
+    text-wrap: pretty;
+  }
+  .quote-source {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  /* ===== EXTRAIT ===== */
+  .extract {
+    padding: 100px 0 120px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 80px;
+  }
+  .extract-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .extract-chapter {
+    font-family: 'Spectral', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink-muted);
+    margin-top: 8px;
+  }
+  .extract-body {
+    font-family: 'Spectral', serif;
+    font-size: 22px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 680px;
+  }
+  .extract-body p + p { margin-top: 16px; }
+  .extract-body p:first-child::first-letter {
+    font-family: 'Spectral', serif;
+    font-size: 68px;
+    float: left;
+    line-height: 0.85;
+    padding: 6px 12px 0 0;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 48px 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .disclaimer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    max-width: 520px;
+    line-height: 1.5;
+  }
+  .disclaimer::before {
+    content: '※ ';
+    color: var(--accent);
+  }
+  .footer-brand {
+    font-family: 'Spectral', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 960px) {
+    .container { padding: 0 28px; }
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 64px;
+      padding: 64px 0 80px;
+    }
+    .hero-book { min-height: auto; }
+    .book-cover { width: 300px; height: 440px; }
+    .book-title { font-size: 36px; }
+    .book-bandeau { top: 75%; }
+    .edition-badge { display: none; }
+    .quotes-grid { grid-template-columns: 1fr; gap: 48px; }
+    .extract {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 64px 0 80px;
+    }
+    .meta-row { flex-wrap: wrap; gap: 24px; }
+    .nav-links { display: none; }
+    .cta-row { flex-wrap: wrap; }
+    .btn { padding: 16px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- NAV -->
+  <nav>
+    <div class="brand">Vaillant <span>/ œuvres</span></div>
+    <ul class="nav-links">
+      <li><a href="#extrait">Extrait</a></li>
+      <li><a href="#presse">Presse</a></li>
+      <li><a href="#auteur">L'auteur</a></li>
+      <li><a href="#commander">Commander</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="prix-bandeau">
+        Lauréat du Prix Goncourt <span class="year">— 2025</span>
+      </div>
+
+      <h1 class="title">Les Heures<br><em>Solubles</em></h1>
+
+      <div class="author">Marguerite Vaillant</div>
+
+      <p class="tagline">
+        Un roman de la mémoire qui s'effrite et des matins qui refusent
+        de commencer. Une enquête intime sur ce que le temps dissout — et sur ce qu'il sauve.
+      </p>
+
+      <div class="cta-row">
+        <a href="#commander" class="btn btn-primary">
+          Commander le livre
+          <span class="arrow">→</span>
+        </a>
+        <a href="#extrait" class="btn btn-secondary">
+          En savoir plus
+        </a>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-item editor">
+          <span class="meta-label">Éditeur</span>
+          <span class="meta-value">Éditions du Vent Clair</span>
+        </div>
+        <div class="meta-item pages">
+          <span class="meta-label">Pages</span>
+          <span class="meta-value">384</span>
+        </div>
+        <div class="meta-item isbn">
+          <span class="meta-label">ISBN</span>
+          <span class="meta-value mono">978-2-84723-019-4</span>
+        </div>
+        <div class="meta-item price">
+          <span class="meta-label">Prix</span>
+          <span class="meta-value">22,50 €</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-book">
+      <div class="edition-badge">ÉDITION ORIGINALE — N°01</div>
+      <div class="book-cover">
+        <div class="book-inner">
+          <div>
+            <div class="book-pub">Éditions du Vent Clair</div>
+            <div class="book-pub-sub">collection « rives »</div>
+          </div>
+
+          <div class="book-title-group">
+            <div class="book-title">Les<br>Heures<br><em>Solubles</em></div>
+            <div class="book-ornament"></div>
+            <div class="book-author">Marguerite Vaillant</div>
+          </div>
+
+          <div class="book-footer">Roman</div>
+        </div>
+
+        <div class="book-bandeau">
+          <div class="book-bandeau-title">Prix Goncourt 2025</div>
+          <div class="book-bandeau-sub">Mention du jury — 8ᵉ tour</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESSE -->
+  <section class="press" id="presse">
+    <div class="press-label">◐ Accueil critique</div>
+    <div class="quotes-grid">
+      <div class="quote">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">
+          Une prose d'une précision chirurgicale, qui sait pourtant laisser
+          au lecteur la place de respirer entre les phrases.
+        </p>
+        <div class="quote-source">— Revue Littéraire Contemporaine</div>
+      </div>
+      <div class="quote">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">
+          Vaillant réinvente le roman de l'intime. On referme le livre
+          avec l'impression d'avoir vécu plusieurs vies en silence.
+        </p>
+        <div class="quote-source">— Le Magazine des Lettres</div>
+      </div>
+      <div class="quote">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">
+          Le livre le plus juste de la rentrée. Un équilibre rare entre
+          la gravité et la tendresse, sans jamais céder au pathos.
+        </p>
+        <div class="quote-source">— Chronique Hebdomadaire</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRAIT -->
+  <section class="extract" id="extrait">
+    <div>
+      <div class="extract-label">◇ Extrait</div>
+      <div class="extract-chapter">Chapitre premier — « L'eau de la veille »</div>
+    </div>
+    <div class="extract-body">
+      <p>
+        Il y avait dans la cuisine cette lumière particulière des matins
+        qui n'ont pas encore décidé d'exister. Elle prenait son café
+        debout, comme on monte la garde, et regardait par la fenêtre
+        les choses reprendre leur forme habituelle.
+      </p>
+      <p>
+        Ce que le temps efface, pensait-elle, ce n'est pas le souvenir.
+        C'est la certitude qu'il a eu lieu.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="commander">
+    <div class="footer-brand">Éditions du Vent Clair · Paris</div>
+    <div class="disclaimer">
+      Page fictive — tous les noms, titres, citations et références (titre, auteur,
+      ISBN, éditeur, prix, extraits, presse) sont entièrement imaginés
+      et n'ont aucune existence réelle.
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
